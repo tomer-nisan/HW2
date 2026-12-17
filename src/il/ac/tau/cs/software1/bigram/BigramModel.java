@@ -181,10 +181,10 @@ public class BigramModel {
             String[] parts = line.split(",", 2);
             mVocabulary[Integer.parseInt(parts[0])] = parts[1];
             line = br1.readLine();
-           
+
         }
         br1.close();
-        
+
         FileReader fr2 = new FileReader(fileName + COUNTS_FILE_SUFFIX);
         BufferedReader br2 = new BufferedReader(fr2);
         mBigramCounts = new int[len][len];
@@ -195,7 +195,7 @@ public class BigramModel {
             int row = Integer.parseInt(idxSplit[0]);
             int col = Integer.parseInt(idxSplit[1]);
             int cnt = Integer.parseInt(cntSplit[1]);
-            mBigramCounts[row][col]= cnt ;
+            mBigramCounts[row][col] = cnt;
             line = br2.readLine();
         }
         br2.close();
@@ -212,9 +212,22 @@ public class BigramModel {
      * @post: if sentence is probable, according to the model, $ret = true, else,
      * $ret = false
      */
-    public boolean isLegalSentence(String sentence) { // Question 5
-        // TODO: implement
-        return false;
+    public boolean isLegalSentence(String sentence) {
+        if (sentence.isEmpty()) {
+            return true;
+        }
+        String[] tokens = sentence.split(" ");
+        if (tokens.length == 1) {
+            if (getWordIndex(tokens[0]) == ELEMENT_NOT_FOUND) {
+                return false;
+            }
+        }
+        for (int i = 0; i < tokens.length - 1; i++) {
+            if (getBigramCount(tokens[i], tokens[i + 1]) == 0) {
+                return false;
+            }
+        }
+        return true;
     }
 
     ///////////////////////////////////////////////////////////////////////////
